@@ -8,7 +8,9 @@ A standalone Python pipeline for resolving GC-MS compound names via **PubChem**,
 
 1. `classify_gnps2_chemont_hybrid.py` — Standalone classification and plotting script.
 2. `gnps2_chemont_cache.json` — Shared startup cache of resolved SMILES, InChIKeys, ChemOnt classes, and NPClassifier pathways.
-3. `ReadMe.md` — Input formatting rules, tier definitions, usage instructions, and cache contribution guidelines.
+3. `README.md` — Input formatting rules, tier definitions, usage instructions, and cache contribution guidelines.
+4. `LICENSE`
+5. `.gitignore`
 
 ---
 
@@ -25,8 +27,8 @@ A standalone Python pipeline for resolving GC-MS compound names via **PubChem**,
 Clone the repository or download it directly into your working directory:
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/SpheleleCele/GCMS-chemont-npclassifier
+cd GCMS-chemont-npclassifier
 ```
 
 If you already have a local copy, pull the latest changes before running:
