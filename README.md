@@ -140,11 +140,3 @@ git push
 ```
 
 Sharing your updated cache helps grow our collective reference library, cuts down external API lookup times for future runs, and makes the tool faster and more reliable for everyone using it. Thank you for contributing!
-
----
-
-## References
-
-- Djoumbou Feunang, Y., Eisner, R., Knox, C., Chepelev, L., Hastings, J., Owen, G., Fahy, E., Steinbeck, C., Subramanian, S., Bolton, E., Greiner, R., & Wishart, D. S. (2016). ClassyFire: automated chemical classification with a comprehensive, computable taxonomy. *Journal of Cheminformatics*, *8*(1), 61. https://doi.org/10.1186/s13321-016-0174-y
-- Kim, H. W., Wang, M., Leber, C. A., Nothias, L.-F., Reher, R., Kang, K. B., van der Hooft, J. J. J., Dorrestein, P. C., Gerwick, W. H., & Cottrell, G. W. (2021). NPClassifier: A deep neural network-based structural classification tool for natural products. *Journal of Natural Products*, *84*(11), 2795–2807. https://doi.org/10.1021/acs.jnatprod.1c00399
-- PubChem substance and compound databases. *Nucleic Acids Research*, *44*(D1), D1202–D1213. https://doi.org/10.1093/nar/gkv951
