@@ -642,6 +642,7 @@ def plot_stacked_bars(df: pd.DataFrame, abund_col: str):
         top_cats = sub.groupby(col)["_abundance"].sum().sort_values(ascending=False).head(15).index
         sub[col] = np.where(sub[col].isin(top_cats), sub[col], "Other")
 
+        sub["_abundance"] = pd.to_numeric(sub["_abundance"], errors="coerce").astype(float)
         ctab = sub.groupby(["Solvent", col])["_abundance"].sum().unstack(fill_value=0.0)
         ctab = ctab.reindex(solvent_order, fill_value=0.0)
 
