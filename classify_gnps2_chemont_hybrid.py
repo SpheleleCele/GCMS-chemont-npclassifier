@@ -70,21 +70,43 @@ def format_duration(seconds: float) -> str:
     return f"{mins:02d}:{secs:02d}"
 
 
-def fetch_json(url: str, retries: int = 3, timeout: int = 15):
+def fetch_json(url, timeout=20, retries=4, backoff_base=1.0, polite_delay=0.25):
     """Fetch JSON from a URL with basic retry handling."""
-    headers = {"User-Agent": "GCMS-ChemOnt-Classifier/1.2"}
-    for attempt in range(retries):
+    if polite_delay > 0:
+        time.sleep(polite_delay)
+
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "GCMS-ChemOnt-Classifier/1.0"}
+    )
+
+    retryable_errors = (
+        OSError,
+        TimeoutError,
+        http.client.HTTPException,
+        urllib.error.URLError,
+    )
+
+    for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read().decode("utf-8", errors="replace")
-                return json.loads(raw)
-        except HTTPError as e:
-            if e.code == 404:
-                return None
-            time.sleep(1.0 * (attempt + 1))
-        except (URLError, TimeoutError, json.JSONDecodeError):
-            time.sleep(1.0 * (attempt + 1))
+                return json.loads(raw) if raw.strip() else None
+        except urllib.error.HTTPError as exc:
+            # Retry transient server/rate-limit codes (429, 500, 502, 503, 504)
+            if exc.code in (429, 500, 502, 503, 504) and attempt < retries:
+                sleep_for = backoff_base * (2 ** attempt)
+                time.sleep(sleep_for)
+                continue
+            return None
+        except retryable_errors:
+            if attempt < retries:
+                sleep_for = backoff_base * (2 ** attempt)
+                time.sleep(sleep_for)
+                continue
+            return None
+        except json.JSONDecodeError:
+            return None
     return None
 
 
