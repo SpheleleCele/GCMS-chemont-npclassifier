@@ -234,6 +234,7 @@ __pycache__/
 *_ChemOnt_Hybrid.xls
 *_ChemOnt_Hybrid.csv
 chemont_np_plots/
+chemont_np_plots_*/
 gnps2_chemont_progress.log
 
 # User input spreadsheets & Excel lock files (add `!filename.xlsx` below if tracking a sample)
