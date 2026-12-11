@@ -63,9 +63,9 @@ While the script resolves columns by header name (case-insensitive) and falls ba
 ### Example Input Layout
 
 ```text
-Sample_sheet | Extract | NAME                                    | RT_min | SIMILARITY | AREA    | MW  | Formula     | Tier | Tier_reason                        | Review_flags
-DCM          | DCM     | Bovine Pineal Antireproductive Peptide | 7.27   | 999        | 377761  | 334 | C13H26N4O6  | C    | Drug-like / non-bacterial name list|
-DCM          | DCM     | Bradykinin (2-7)                        | 7.30   | 999        | 3199654 | 600 | C29H40N6O8  | C    | Drug-like / non-bacterial name list| MW>=450 at RT<15 min
+| Sample_sheet | Extract | NAME                                    | RT_min | SIMILARITY | AREA    | MW  | Formula     | Tier | Tier_reason | Review_flags |
+| DCM          | DCM     | Bovine Pineal Antireproductive Peptide | 7.27   | 999        | 377761  | 334 | C13H26N4O6  | C    | Drug-like / non-bacterial name list|
+| DCM          | DCM     | Bradykinin (2-7)                        | 7.30   | 999        | 3199654 | 600 | C29H40N6O8  | C    | Drug-like / non-bacterial name list| MW>=450 at RT<15 min |
 ```
 
 ---
@@ -98,10 +98,11 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$(pwd):/app" -w /app
 ```
 ### Command-line options
 
-Option |	Purpose
-`files` (one or more) |	Input `.xlsx`, `.xls` or `.csv` files
-`--solvent-col NAME`	| Column naming the solvent or extract (default: `Extract`, `Solvent`, `Solvent_full`)
-`--sample-col NAME`	| Column that tells replicates apart (e.g. `Sample_sheet`). Without it, each file and sheet counts as one sample
+| Option |	Purpose |
+| :--- | :--- |
+| `files` (one or more) |	Input `.xlsx`, `.xls` or `.csv` files. |
+| `--solvent-col NAME`	| Column naming the solvent or extract (default: `Extract`, `Solvent`, `Solvent_full`). |
+| `--sample-col NAME`	| Column that tells replicates apart (e.g. `Sample_sheet`). Without it, each file and sheet counts as one sample. |
 
 * **Why `--user "$(id -u):$(id -g)"` and `-e HOME=/tmp`?** Passing your host user and group IDs ensures generated files and folders are owned by your user account (avoiding `root`-owned permission errors when editing or deleting outputs later), while `-e HOME=/tmp` provides a writable home path for `matplotlib` inside the container.
 * If you ever generated files earlier without `--user` and hit permission errors when deleting or modifying them, reclaim ownership on Linux/WSL with:
