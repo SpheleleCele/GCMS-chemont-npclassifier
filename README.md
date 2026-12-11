@@ -63,7 +63,8 @@ While the script resolves columns by header name (case-insensitive) and falls ba
 ### Example Input Layout
 
 ```text
-| Sample_sheet | Extract | NAME                                    | RT_min | SIMILARITY | AREA    | MW  | Formula     | Tier | Tier_reason | Review_flags |
+| Sample_sheet | Extract | NAME | RT_min | SIMILARITY | AREA    | MW  | Formula     | Tier | Tier_reason | Review_flags |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | DCM          | DCM     | Bovine Pineal Antireproductive Peptide | 7.27   | 999        | 377761  | 334 | C13H26N4O6  | C    | Drug-like / non-bacterial name list|
 | DCM          | DCM     | Bradykinin (2-7)                        | 7.30   | 999        | 3199654 | 600 | C29H40N6O8  | C    | Drug-like / non-bacterial name list| MW>=450 at RT<15 min |
 ```
