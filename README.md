@@ -94,8 +94,14 @@ If you have pre-curated your GC-MS annotations into confidence tiers, include th
 Place your input spreadsheet(s) (`.xlsx`, `.xls`, or `.csv`) in the working directory and run:
 
 ```bash
-docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$(pwd):/app" -w /app community.wave.seqera.io/library/matplotlib_numpy_openpyxl_seaborn_pruned:042bb976ef140446 python classify_gnps2_chemont_hybrid.py
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$(pwd):/app" -w /app community.wave.seqera.io/library/matplotlib_numpy_openpyxl_seaborn_pruned:042bb976ef140446 python classify_gnps2_chemont_hybrid.py data.xlsx
 ```
+### Command-line options
+
+Option |	Purpose
+`files` (one or more) |	Input `.xlsx`, `.xls` or `.csv` files
+`--solvent-col NAME`	| Column naming the solvent or extract (default: `Extract`, `Solvent`, `Solvent_full`)
+`--sample-col NAME`	| Column that tells replicates apart (e.g. `Sample_sheet`). Without it, each file and sheet counts as one sample
 
 * **Why `--user "$(id -u):$(id -g)"` and `-e HOME=/tmp`?** Passing your host user and group IDs ensures generated files and folders are owned by your user account (avoiding `root`-owned permission errors when editing or deleting outputs later), while `-e HOME=/tmp` provides a writable home path for `matplotlib` inside the container.
 * If you ever generated files earlier without `--user` and hit permission errors when deleting or modifying them, reclaim ownership on Linux/WSL with:
